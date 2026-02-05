@@ -1,0 +1,164 @@
+@import url('https://fonts.googleapis.com/css2?family=Press+Start+2P&display=swap');
+
+/* 
+   Global Minecraft-style layout 
+   Place a pickaxe cursor image in this folder as "pickaxe.png" (32x32 or 48x48 works well).
+*/
+body {
+    margin: 0;
+    height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-family: 'Press Start 2P', system-ui, sans-serif;
+    color: #f5f5f5;
+
+    /* Minecraft grass/sky style background */
+    background:
+        linear-gradient(#6ad1ff 0 50%, #7ec850 50% 60%, #7b5b2a 60% 100%);
+    background-attachment: fixed;
+
+    /* Pickaxe cursor (fallbacks to default if file not found) */
+    cursor: url('pickaxe.png') 8 0, auto;
+}
+
+.container {
+    width: 340px;
+    padding: 18px;
+
+    /* Blocky, pixel card */
+    background: #3a3a3a;
+    background-image:
+        linear-gradient(90deg, rgba(255, 255, 255, 0.04) 1px, transparent 1px),
+        linear-gradient(rgba(255, 255, 255, 0.04) 1px, transparent 1px);
+    background-size: 16px 16px;
+
+    box-shadow:
+        0 0 0 4px #222,
+        0 0 0 8px #000,
+        0 10px 0 0 #111;
+    image-rendering: pixelated;
+    text-align: center;
+}
+
+.form-container {
+    text-align: center;
+}
+
+.form-container h2 {
+    margin: 0 0 20px;
+    font-size: 16px;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    color: #fffb85;
+    text-shadow: 2px 2px #000;
+}
+
+.form-container form {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+.form-container input {
+    padding: 10px 8px;
+    border: 2px solid #000;
+    background-color: #dcdcdc;
+    color: #111;
+    font-family: inherit;
+    font-size: 10px;
+    outline: none;
+
+    /* Pixel-border look */
+    box-shadow:
+        inset 2px 2px 0 #ffffff,
+        inset -2px -2px 0 #777777;
+}
+
+.form-container input::placeholder {
+    color: #555;
+}
+
+.form-container input:focus {
+    border-color: #00c853;
+    box-shadow:
+        inset 2px 2px 0 #ffffff,
+        inset -2px -2px 0 #777777,
+        0 0 0 2px #00c853;
+}
+
+.form-container button {
+    padding: 10px;
+    margin-top: 4px;
+    border: 2px solid #000;
+    background: #32a852;
+    color: #f5f5f5;
+    font-family: inherit;
+    font-size: 11px;
+    text-transform: uppercase;
+
+    /* Blocky 3D button */
+    box-shadow:
+        0 4px 0 #145222,
+        0 0 0 2px #000;
+    cursor: inherit; /* use the global pickaxe cursor */
+    transition: transform 80ms ease, box-shadow 80ms ease, background 80ms ease;
+}
+
+.form-container button:hover {
+    background: #41c864;
+}
+
+.form-container button:active {
+    transform: translateY(3px);
+    box-shadow:
+        0 1px 0 #145222,
+        0 0 0 2px #000;
+}
+
+.form-container p {
+    margin-top: 20px;
+    font-size: 9px;
+    color: #e0e0e0;
+}
+
+.form-container a {
+    color: #6ad1ff;
+    text-decoration: none;
+}
+
+.form-container a:hover {
+    text-decoration: underline;
+}
+
+.hidden {
+    display: none;
+}
+
+/* Message styles */
+.message {
+    padding: 10px;
+    margin-bottom: 15px;
+    font-size: 9px;
+    text-align: center;
+    border: 2px solid #000;
+    box-shadow: 0 0 0 2px #000;
+}
+
+.message-success {
+    background: #32a852;
+    color: #f5f5f5;
+    border-color: #145222;
+}
+
+.message-error {
+    background: #ff6b6b;
+    color: #f5f5f5;
+    border-color: #cc0000;
+}
+
+.message-info {
+    background: #6ad1ff;
+    color: #000;
+    border-color: #4a9fd1;
+}
